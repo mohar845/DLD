@@ -41,7 +41,21 @@ def dashboard():
         incidents=incidents
     )
 
+@app.route("/reset", methods=["POST"])
+def reset_incidents():
+    password = request.form.get("password", "")
+    reset_password = os.environ.get("RESET_PASSWORD")
 
+    if not reset_password or password != reset_password:
+        return "Unauthorized", 403
+
+    connection = sqlite3.connect(DB_NAME)
+    cursor = connection.cursor()
+    cursor.execute("DELETE FROM incidents")
+    connection.commit()
+    connection.close()
+
+    return redirect(url_for("dashboard"))
 @app.route("/scan")
 def scan():
     results = scan_directory(UPLOAD_FOLDER)
