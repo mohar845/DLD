@@ -3,9 +3,10 @@ import sqlite3
 import os
 from werkzeug.utils import secure_filename
 from scanner.file_scanner import scan_directory, scan_file
-from database.db import save_incident
+from database.db import save_incident, initialize_database
 
 app = Flask(__name__)
+initialize_database()
 DB_NAME = "database/incidents.db"
 UPLOAD_FOLDER = "uploads"
 ALLOWED_EXTENSIONS = {"txt", "csv", "log"}
